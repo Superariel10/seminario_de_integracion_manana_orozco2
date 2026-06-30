@@ -1,3 +1,3 @@
-# Materia: Programacion IV
+# Materia: Seminario de Integracion
 
 ## Alumno: Orozco, Ariel
