@@ -11,11 +11,15 @@
     "prefix": ""
   },
   "iconLibrary": "lucide",
-  "aliases": {
+  "rtl": false,
+   "aliases": {
     "components": "@/presentation/components",
     "utils": "@/presentation/utils/cn",
     "ui": "@/presentation/components/ui",
     "lib": "@/presentation/utils",
     "hooks": "@/presentation/hooks"
-  }
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
 }

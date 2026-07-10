@@ -5,7 +5,7 @@ import type { PaginatedResult } from '@/domain/entities/paginated-result.entity'
 import type { ProductFilters } from '@/domain/entities/product-filters.entity'
 
 export class ProductUseCase {
-  private readonly productRepository: ProductRepository
+  productRepository: ProductRepository
 
   constructor(productRepository: ProductRepository) {
     this.productRepository = productRepository

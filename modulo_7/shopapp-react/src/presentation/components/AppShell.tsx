@@ -15,6 +15,9 @@ import {
 import { Avatar, AvatarFallback } from '@/presentation/components/ui/avatar'
 import { Separator } from '@/presentation/components/ui/separator'
 import { useCartStore } from '../store/cart.store'
+import { useEffect } from 'react'
+import { UserAvatar } from './UserAvatar'
+import { useProfileStore } from '../store/profile.store'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -36,10 +39,15 @@ function navLinkClass({ isActive }: { isActive: boolean }) {
 export default function AppShell() {
   const navigate = useNavigate()
   const { user, logout } = useAuthStore()
-
-  // En módulos siguientes esto vendrá del CartStore
+  const { profile, fetchProfile, clearProfile } = useProfileStore()
   const cartItemCount = useCartStore((s) => s.itemCount())
 
+  // Carga el perfil una sola vez cuando hay sesión activa
+  useEffect(() => {
+    if (user && !profile) {
+      fetchProfile()
+    }
+  }, [user, profile, fetchProfile])
 
   async function handleLogout() {
     await logout()
@@ -116,19 +124,11 @@ export default function AppShell() {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    className="relative h-9 w-9 rounded-full"
-                    aria-label="Menú de usuario"
-                  >
-                    <Avatar className="h-9 w-9">
-                      <AvatarFallback className="bg-primary text-primary-foreground text-sm">
-                        {getInitials(user.username)}
-                      </AvatarFallback>
-                    </Avatar>
+                  <Button variant="ghost" className="relative h-9 w-9 rounded-full" aria-label="Menú de usuario">
+                    <UserAvatar user={profile} size="sm" />
                   </Button>
                 </DropdownMenuTrigger>
-
+            
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col gap-1">
