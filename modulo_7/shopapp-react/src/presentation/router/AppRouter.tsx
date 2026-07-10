@@ -11,7 +11,7 @@ export default function AppRouter() {
         <Route path="/register" element={<PlaceholderPage title="Register — Módulo 3" />} />
 
         {/* Catálogo (público) — Módulo 4 / 5 */}
-        <Route path="/" element={<PlaceholderPage title="Catálogo — Módulo 4" />} />
+        <Route path="/" element={<PlaceholderPage title="Catálogo — Módulo 4 Raiz del proyecto" />} />
         <Route path="/catalog" element={<PlaceholderPage title="Catálogo — Módulo 4" />} />
         <Route path="/products/:id" element={<PlaceholderPage title="Detalle de producto — Módulo 5" />} />
 
