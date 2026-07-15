@@ -14,6 +14,7 @@ import OrderDetailPage from '../pages/orders/OrderDetailPage'
 import ProfilePage from '../pages/profile/ProfilePage'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 import AdminCategoriesPage from '../components/admin/AdminCategoriesPage'
+import AdminProductsPage from '../pages/admin/AdminProductsPage'
 
 // ─── Lazy imports ─────────────────────────────────────────────────────────────
 
@@ -141,6 +142,14 @@ export default function AppRouter() {
               element={
                 <ProtectedRoute requireStaff>
                   <PlaceholderPage title="Admin Usuarios — Módulo 13" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/products"
+              element={
+                <ProtectedRoute requireStaff>
+                  <AdminProductsPage />
                 </ProtectedRoute>
               }
             />
